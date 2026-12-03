@@ -9,8 +9,7 @@ The API retains `isPlayServicesAvailable`, `prepareIntegrityToken`,
 `generateHardwareKey`, `getAttestation` and
 `generateHardwareSignatureWithAssertion`. Native errors are rejected with
 `Error` instances whose `code` identifies the integrity error and whose
-`message` contains the native error message. Use `isIntegrityError` to
-narrow a caught error and read its `code` and `message` without casting.
+`message` contains the native error message.
 
 On Android, enable Play Integrity for the application in Google Play, obtain
 the Google Cloud project number and call `prepareIntegrityToken` before
