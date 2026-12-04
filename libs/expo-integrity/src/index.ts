@@ -1,6 +1,17 @@
 import { requireNativeModule } from "expo";
 import { Platform } from "react-native";
 
+/**
+ * Error codes returned by the module. `PLATFORM_NOT_SUPPORTED` is returned on
+ * both platforms when a function is not available on the current one.
+ *
+ * - iOS: `ATTESTATION_ERROR`, `GENERATION_ASSERTION_FAILED`,
+ *   `GENERATION_KEY_FAILED` and `UNSUPPORTED_SERVICE`;
+ * - Android: `KEY_ALREADY_EXISTS`, `KEY_IS_NOT_HARDWARE_BACKED`,
+ *   `KEYSTORE_NOT_INITIALIZED`, `PREPARE_FAILED`, `PREPARE_NOT_CALLED`,
+ *   `REQUEST_ATTESTATION_FAILED`, `REQUEST_TOKEN_FAILED`, `UNSUPPORTED_DEVICE`
+ *   and `WRONG_GOOGLE_CLOUD_PROJECT_NUMBER_FORMAT`.
+ */
 const integrityErrorCodes = [
   "ATTESTATION_ERROR",
   "GENERATION_ASSERTION_FAILED",
@@ -28,17 +39,6 @@ export interface IntegrityError extends Error {
   code: IntegrityErrorCodes;
 }
 
-/**
- * Error codes returned by the module. `PLATFORM_NOT_SUPPORTED` is returned on
- * both platforms when a function is not available on the current one.
- *
- * - iOS: `ATTESTATION_ERROR`, `GENERATION_ASSERTION_FAILED`,
- *   `GENERATION_KEY_FAILED` and `UNSUPPORTED_SERVICE`;
- * - Android: `KEY_ALREADY_EXISTS`, `KEY_IS_NOT_HARDWARE_BACKED`,
- *   `KEYSTORE_NOT_INITIALIZED`, `PREPARE_FAILED`, `PREPARE_NOT_CALLED`,
- *   `REQUEST_ATTESTATION_FAILED`, `REQUEST_TOKEN_FAILED`, `UNSUPPORTED_DEVICE`
- *   and `WRONG_GOOGLE_CLOUD_PROJECT_NUMBER_FORMAT`.
- */
 export type IntegrityErrorCodes = (typeof integrityErrorCodes)[number];
 
 type NativeIntegrity = {
